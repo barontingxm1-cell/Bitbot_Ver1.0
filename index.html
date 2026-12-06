@@ -27,375 +27,240 @@
         var(--cream);
     }
 
-    .page {
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
-
-    header {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -.02em;
-    }
-
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: white;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, .22);
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #64748b;
-      font-size: .86rem;
-      font-weight: 700;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #94a3b8;
-    }
-
-    .status.is-ready .status-dot {
-      background: #22c55e;
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, .12);
-    }
-
-    main {
-      width: min(1120px, calc(100% - 40px));
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1fr .9fr;
-      align-items: center;
-      gap: 60px;
-      padding: 40px 0 76px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid #dbe5f2;
-      border-radius: 999px;
-      background: rgba(255,255,255,.72);
-      color: #3b82f6;
-      font-size: .78rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      max-width: 680px;
-      margin: 22px 0 18px;
-      color: var(--navy);
-      font-size: clamp(3rem, 7vw, 5.8rem);
-      line-height: .96;
-      letter-spacing: -.065em;
-    }
-
-    h1 span {
-      color: var(--blue);
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      max-width: 590px;
-      margin: 0;
-      color: #5b6b7e;
-      font-size: clamp(1.05rem, 2vw, 1.28rem);
-      line-height: 1.65;
-    }
-
-    .subjects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    .subject {
-      padding: 10px 14px;
-      border: 1px solid #dde7f3;
-      border-radius: 10px;
-      background: rgba(255,255,255,.72);
-      color: #52677e;
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-    .load-ai-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 30px;
-      padding: 15px 22px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #1689d4);
-      color: #fff;
-      font: inherit;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(37, 99, 235, .24);
-      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
-    }
-
-    .load-ai-button:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 30px rgba(37, 99, 235, .3);
-    }
-
-    .load-ai-button:focus-visible {
-      outline: 3px solid #93c5fd;
-      outline-offset: 4px;
-    }
-
-    .load-ai-button:disabled {
-      cursor: wait;
-      opacity: .75;
-    }
-
-    .hint {
-      margin: 12px 0 0;
-      color: #718096;
-      font-size: .88rem;
-    }
-
-    .visual {
-      position: relative;
-      min-height: 470px;
-      display: grid;
-      place-items: center;
-    }
-
-    .orbit {
-      position: absolute;
-      width: 430px;
-      height: 430px;
-      border: 1px solid rgba(37, 99, 235, .11);
-      border-radius: 50%;
-    }
-
-    .orbit::before,
-    .orbit::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: white;
-      border: 1px solid #dbe7f4;
-      box-shadow: 0 12px 35px rgba(31, 78, 121, .10);
-    }
-
-    .orbit::before {
-      width: 66px;
-      height: 66px;
-      top: 28px;
-      right: 30px;
-      background: radial-gradient(circle at 35% 30%, #dff5ff, #8dd7f8);
-    }
-
-    .orbit::after {
-      width: 48px;
-      height: 48px;
-      bottom: 46px;
-      left: 12px;
-      background: radial-gradient(circle at 35% 30%, #fff, #cbdcf5);
-    }
-
-    .card {
-      position: relative;
-      z-index: 2;
-      width: 310px;
-      height: 310px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #102e57 0%, #1b65a9 58%, #58b8e7 100%);
-      color: white;
-      box-shadow:
-        0 35px 80px rgba(21, 73, 122, .28),
-        inset 0 1px 0 rgba(255,255,255,.25);
-    }
-
+    .page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    header { width: min(1120px, calc(100% - 40px)); margin: 0 auto; height: 88px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(135deg, var(--cyan), var(--blue)); color: white; box-shadow: 0 10px 24px rgba(37, 99, 235, .22); }
+    .status { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: .86rem; font-weight: 700; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+    .status.is-ready .status-dot { background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .12); }
+    main { width: min(1120px, calc(100% - 40px)); margin: auto; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 60px; padding: 40px 0 76px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dbe5f2; border-radius: 999px; background: rgba(255,255,255,.72); color: #3b82f6; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 22px 0 18px; color: var(--navy); font-size: clamp(3rem, 7vw, 5.8rem); line-height: .96; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); background: linear-gradient(135deg, #2563eb, #38bdf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 590px; margin: 0; color: #5b6b7e; font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.65; }
+    .subjects { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .subject { padding: 10px 14px; border: 1px solid #dde7f3; border-radius: 10px; background: rgba(255,255,255,.72); color: #52677e; font-size: .9rem; font-weight: 700; }
+    .load-ai-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; padding: 15px 22px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #1689d4); color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(37, 99, 235, .24); transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+    .load-ai-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(37, 99, 235, .3); }
+    .load-ai-button:focus-visible, .lab-close:focus-visible, .lab-retry:focus-visible { outline: 3px solid #93c5fd; outline-offset: 4px; }
+    .load-ai-button:disabled { cursor: wait; opacity: .75; }
+    .hint { margin: 12px 0 0; color: #718096; font-size: .88rem; }
+    .visual { position: relative; min-height: 470px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 430px; height: 430px; border: 1px solid rgba(37, 99, 235, .11); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; background: white; border: 1px solid #dbe7f4; box-shadow: 0 12px 35px rgba(31, 78, 121, .10); }
+    .orbit::before { width: 66px; height: 66px; top: 28px; right: 30px; background: radial-gradient(circle at 35% 30%, #dff5ff, #8dd7f8); }
+    .orbit::after { width: 48px; height: 48px; bottom: 46px; left: 12px; background: radial-gradient(circle at 35% 30%, #fff, #cbdcf5); }
+    .card { position: relative; z-index: 2; width: 310px; height: 310px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, #102e57 0%, #1b65a9 58%, #58b8e7 100%); color: white; box-shadow: 0 35px 80px rgba(21, 73, 122, .28), inset 0 1px 0 rgba(255,255,255,.25); }
     .bot-face { text-align: center; }
-
-    .bot-icon {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 15px;
-      display: grid;
-      place-items: center;
-      border-radius: 32px;
-      background: rgba(255,255,255,.13);
-      border: 1px solid rgba(255,255,255,.22);
-      backdrop-filter: blur(8px);
-    }
-
+    .bot-icon { width: 112px; height: 112px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 32px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); }
     .bot-icon svg { width: 66px; height: 66px; }
+    .bot-face strong { display: block; font-size: 1.8rem; letter-spacing: -.03em; }
+    .bot-face small { opacity: .78; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 24px; border-top: 1px solid rgba(148, 163, 184, .18); color: #91a0b2; font-size: .78rem; text-align: center; }
 
-    .bot-face strong {
-      display: block;
-      font-size: 1.8rem;
-      letter-spacing: -.03em;
-    }
-
-    .bot-face small {
-      opacity: .78;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    footer {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 18px 0 24px;
-      border-top: 1px solid rgba(148, 163, 184, .18);
-      color: #91a0b2;
-      font-size: .78rem;
-      text-align: center;
-    }
-
-    @media (max-width: 820px) {
-      main { grid-template-columns: 1fr; text-align: center; padding-top: 20px; }
-      .eyebrow, .subjects { justify-content: center; }
-      .subtitle { margin-inline: auto; }
-      .visual { min-height: 390px; }
-      .orbit { width: 340px; height: 340px; }
-      .card { width: 250px; height: 250px; }
-    }
-
-    @media (max-width: 480px) {
-      header { height: 72px; }
-      .status { display: none; }
-      h1 { font-size: 3.15rem; }
-      main { width: min(100% - 28px, 1120px); }
-      .visual { min-height: 330px; }
-      .orbit { width: 285px; height: 285px; }
-      .card { width: 220px; height: 220px; }
-      .bot-icon { width: 88px; height: 88px; border-radius: 26px; }
-      .bot-icon svg { width: 54px; height: 54px; }
-    }
+    /* Full-screen lab fly-through and AI landing */
+    .lab-experience { position: fixed; inset: 0; z-index: 10000; overflow: hidden; display: grid; place-items: center; color: #f4fbff; background: #06101e; opacity: 0; visibility: hidden; perspective: 1100px; transition: opacity .55s ease, visibility .55s; }
+    .lab-experience.is-active { opacity: 1; visibility: visible; }
+    .lab-experience::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at center, transparent 20%, rgba(1,8,18,.48) 100%), linear-gradient(90deg, rgba(1,8,18,.32), transparent 48%, rgba(1,8,18,.32)); }
+    .lab-scene { position: absolute; inset: -12%; overflow: hidden; transform-style: preserve-3d; background: linear-gradient(#10263a 0 49%, #1b3444 50%, #111d2a 100%); }
+    .lab-scene::before { content: ""; position: absolute; inset: 0; opacity: .28; background: repeating-linear-gradient(90deg, transparent 0 9.8%, rgba(168,222,247,.16) 10% 10.15%), linear-gradient(180deg, transparent 48%, rgba(132,203,231,.2) 49%, transparent 50%); }
+    .lab-scene::after { content: ""; position: absolute; left: 50%; top: -20%; width: 1px; height: 140%; background: rgba(114,218,255,.25); transform: rotate(90deg); box-shadow: 0 0 70px 20px rgba(43,182,255,.13); }
+    .lab-experience.is-flying .lab-scene { animation: lab-flight 4.8s cubic-bezier(.58,.02,.72,.44) both; }
+    .lab-equipment { position: absolute; display: flex; align-items: end; gap: clamp(18px, 5vw, 76px); transform-style: preserve-3d; filter: drop-shadow(0 22px 18px rgba(0,0,0,.4)); }
+    .equipment-left { left: -3%; top: 21%; transform: rotateY(22deg) translateZ(-40px) scale(.9); }
+    .equipment-right { right: -2%; top: 17%; transform: rotateY(-22deg) translateZ(30px) scale(.88); }
+    .equipment-back { left: 28%; top: 10%; transform: translateZ(-260px) scale(.65); opacity: .78; }
+    .equipment-front { left: 19%; bottom: 4%; transform: rotateY(8deg) translateZ(140px) scale(1.15); }
+    .lab-bench { position: absolute; left: -10%; right: -10%; bottom: 16%; height: 20%; transform: rotateX(7deg); background: linear-gradient(180deg, #405765, #172b38 22%, #0c1924); border-top: 5px solid #8199a4; box-shadow: 0 -18px 55px rgba(85,201,245,.14); }
+    .lab-bench::after { content: ""; position: absolute; left: 0; right: 0; bottom: -180%; height: 180%; background: repeating-linear-gradient(90deg, #0d1b27 0 28%, #152a38 28.5% 29%, #09131d 30% 58%); }
+    .instrument { position: relative; width: 72px; height: 126px; flex: none; }
+    .instrument-label { position: absolute; top: -24px; left: 50%; color: #b7d4df; font: 700 10px/1.2 ui-monospace, monospace; letter-spacing: .1em; white-space: nowrap; transform: translateX(-50%); text-shadow: 0 1px 8px #000; }
+    .beaker { width: 72px; height: 82px; margin-top: 43px; border: 3px solid rgba(191,232,245,.78); border-top: 5px solid rgba(223,247,255,.9); border-radius: 3px 3px 14px 14px; background: linear-gradient(90deg, rgba(255,255,255,.18), transparent 22% 78%, rgba(255,255,255,.16)), linear-gradient(0deg, rgba(54,199,237,.63) 0 40%, rgba(91,195,225,.1) 41%); box-shadow: inset 0 0 14px rgba(119,225,255,.23), 0 0 20px rgba(45,180,228,.14); }
+    .beaker::before { content: ""; position: absolute; width: 23px; height: 9px; top: 38px; left: 8px; border-top: 1px solid rgba(242,252,255,.8); box-shadow: 0 12px rgba(242,252,255,.58), 0 24px rgba(242,252,255,.42); }
+    .flask { width: 76px; height: 122px; background: linear-gradient(90deg, transparent 34%, rgba(215,242,250,.82) 35% 39%, rgba(255,255,255,.15) 40% 62%, rgba(215,242,250,.82) 63% 67%, transparent 68%); }
+    .flask::before { content: ""; position: absolute; left: 28px; top: 0; width: 20px; height: 49px; border: 3px solid #b9dce8; border-bottom: 0; background: rgba(124,198,219,.1); }
+    .flask::after { content: ""; position: absolute; left: 8px; top: 42px; width: 60px; height: 73px; clip-path: polygon(34% 0,66% 0,66% 25%,100% 100%,0 100%,34% 25%); border-bottom: 3px solid #c8ecf5; background: linear-gradient(0deg, rgba(71,190,224,.78) 0 30%, rgba(138,218,237,.18) 31%); }
+    .test-tubes { width: 92px; height: 126px; display: flex; justify-content: center; gap: 8px; padding-top: 11px; border-bottom: 5px solid #c1d9e1; }
+    .test-tubes i { position: relative; width: 17px; height: 103px; border: 2px solid rgba(211,240,249,.8); border-top: 0; border-radius: 0 0 9px 9px; background: linear-gradient(0deg, rgba(79,222,194,.72) 0 34%, transparent 35%); box-shadow: inset 3px 0 4px rgba(255,255,255,.18); }
+    .test-tubes i:nth-child(2) { background: linear-gradient(0deg, rgba(255,182,77,.78) 0 51%, transparent 52%); }
+    .test-tubes i:nth-child(3) { background: linear-gradient(0deg, rgba(171,120,255,.75) 0 26%, transparent 27%); }
+    .microscope { width: 110px; height: 134px; }
+    .microscope::before { content: ""; position: absolute; left: 34px; top: 7px; width: 29px; height: 62px; border: 9px solid #a9bdc7; border-top-width: 11px; border-radius: 18px 18px 4px 4px; transform: rotate(-28deg); box-shadow: inset 0 0 0 2px #405664; }
+    .microscope::after { content: ""; position: absolute; left: 28px; top: 62px; width: 53px; height: 48px; border-left: 9px solid #9db4bf; border-bottom: 9px solid #9db4bf; border-radius: 0 0 0 20px; box-shadow: 0 15px 0 -5px #78919e; }
+    .microscope i { position: absolute; bottom: 6px; left: 19px; width: 76px; height: 11px; border-radius: 8px; background: #9eb4be; box-shadow: 0 4px 0 #344b58; }
+    .scale { width: 100px; height: 105px; border: 3px solid #a7bec9; border-radius: 12px; background: linear-gradient(145deg,#516a77,#182a36); box-shadow: inset 0 0 16px #0b1821; }
+    .scale::before { content: "0.000 g"; position: absolute; top: 14px; left: 11px; right: 11px; padding: 8px 2px; color: #97ffc7; background: #091a20; text-align: center; font: 700 10px ui-monospace, monospace; box-shadow: 0 0 14px rgba(63,255,166,.18); }
+    .scale::after { content: ""; position: absolute; bottom: 10px; left: 22px; width: 50px; height: 13px; border-radius: 4px; background: #aec4cc; }
+    .thermometer { width: 26px; height: 134px; border: 3px solid #c2dce5; border-radius: 18px; background: linear-gradient(90deg,rgba(255,255,255,.2),transparent); }
+    .thermometer::before { content: ""; position: absolute; bottom: -9px; left: -5px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #d7ecf2; background: #ff6b60; box-shadow: inset 0 0 0 3px rgba(255,255,255,.18); }
+    .thermometer::after { content: ""; position: absolute; bottom: 5px; left: 8px; width: 5px; height: 78px; border-radius: 5px; background: #ff6b60; box-shadow: 0 -28px 0 -1px rgba(255,255,255,.3), 0 -48px 0 -1px rgba(255,255,255,.3); }
+    .retort { width: 96px; height: 142px; }
+    .retort::before { content: ""; position: absolute; top: 6px; left: 40px; width: 20px; height: 106px; border: 3px solid #c2dce5; border-bottom: 0; border-radius: 12px 12px 0 0; background: linear-gradient(90deg,transparent 30%,rgba(255,255,255,.22)); }
+    .retort::after { content: ""; position: absolute; left: 15px; bottom: 8px; width: 70px; height: 67px; border: 3px solid #c2dce5; border-radius: 8px 8px 22px 22px; background: linear-gradient(0deg,rgba(84,186,238,.64) 0 35%,transparent 36%); }
+    .retort i { position: absolute; left: 2px; top: 40px; width: 92px; height: 7px; background: #9db6c0; box-shadow: 0 0 0 3px #344c58; }
+    .lab-caption { position: absolute; z-index: 3; left: 50%; bottom: 9%; width: min(90%, 600px); text-align: center; transform: translateX(-50%); color: #c8e8f4; text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; font-weight: 800; text-shadow: 0 2px 12px #000; }
+    .lab-caption span { display: block; margin-top: 12px; color: white; font-size: clamp(1.5rem, 4vw, 2.8rem); letter-spacing: -.04em; text-transform: none; }
+    .lab-landing { position: relative; z-index: 4; width: min(860px, calc(100% - 36px)); padding: clamp(28px, 6vw, 64px); border: 1px solid rgba(172,226,250,.24); border-radius: 30px; background: linear-gradient(145deg, rgba(12,37,61,.9), rgba(7,20,36,.82)); box-shadow: 0 35px 110px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.15); text-align: center; opacity: 0; transform: translateY(28px) scale(.94); backdrop-filter: blur(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+    .lab-experience.is-landed .lab-landing { opacity: 1; transform: translateY(0) scale(1); }
+    .lab-experience.is-landed .lab-caption { opacity: 0; transition: opacity .35s ease; }
+    .landing-orb { width: 88px; height: 88px; margin: 0 auto 22px; display: grid; place-items: center; border: 1px solid rgba(160,226,255,.45); border-radius: 27px; background: radial-gradient(circle at 30% 20%, #8de5ff, #2173c7 58%, #10284d); box-shadow: 0 0 55px rgba(57,187,255,.36), inset 0 1px 8px rgba(255,255,255,.45); animation: orb-float 3s ease-in-out infinite; }
+    .landing-orb svg { width: 52px; height: 52px; }
+    .lab-kicker { color: #75d7ff; font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .lab-landing h2 { margin: 12px 0; color: #fff; font-size: clamp(2.5rem, 8vw, 5.4rem); line-height: .96; letter-spacing: -.065em; }
+    .lab-landing p { max-width: 560px; margin: 0 auto; color: #bdd2df; font-size: clamp(1rem, 2.3vw, 1.2rem); line-height: 1.65; }
+    .lab-ready { display: inline-flex; align-items: center; gap: 9px; margin-top: 26px; padding: 11px 15px; border: 1px solid rgba(93,235,173,.28); border-radius: 999px; background: rgba(36,190,121,.1); color: #9af4c7; font-weight: 700; font-size: .86rem; }
+    .lab-ready::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #61e6a5; box-shadow: 0 0 14px #61e6a5; }
+    .lab-close { position: absolute; z-index: 6; top: 22px; right: 22px; padding: 11px 15px; border: 1px solid rgba(208,235,249,.28); border-radius: 999px; background: rgba(9,24,40,.58); color: #e8f7ff; font: inherit; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); }
+    .lab-close:hover { background: rgba(45,115,157,.48); }
+    .lab-retry { display: none; margin: 16px auto 0; padding: 10px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: transparent; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .lab-experience.has-error .lab-retry { display: block; }
+    .lab-experience.has-error .lab-ready { border-color: rgba(255,145,145,.35); background: rgba(210,66,66,.12); color: #ffc2c2; }
+    .lab-experience.has-error .lab-ready::before { background: #ff7777; box-shadow: 0 0 14px #ff7777; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes lab-flight { 0% { transform: translateZ(-450px) scale(.64); filter: brightness(.55) blur(2px); } 38% { transform: translateZ(0) scale(1); filter: brightness(1); } 75% { transform: translateZ(180px) scale(1.18); filter: brightness(1.22); } 100% { transform: translateZ(820px) scale(1.8); filter: brightness(1.8) blur(7px); } }
+    @keyframes orb-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @media (max-width: 820px) { main { grid-template-columns: 1fr; text-align: center; padding-top: 20px; } .eyebrow, .subjects { justify-content: center; } .subtitle { margin-inline: auto; } .visual { min-height: 390px; } .orbit { width: 340px; height: 340px; } .card { width: 250px; height: 250px; } }
+    @media (max-width: 480px) { header { height: 72px; } .status { display: none; } h1 { font-size: 3.15rem; } main { width: min(100% - 28px, 1120px); } .visual { min-height: 330px; } .orbit { width: 285px; height: 285px; } .card { width: 220px; height: 220px; } .bot-icon { width: 88px; height: 88px; border-radius: 26px; } .bot-icon svg { width: 54px; height: 54px; } .equipment-front { left: 2%; transform: rotateY(8deg) translateZ(90px) scale(.8); } .equipment-left { left: -24%; transform: rotateY(22deg) scale(.68); } .equipment-right { right: -25%; transform: rotateY(-22deg) scale(.68); } .equipment-back { left: 20%; transform: translateZ(-260px) scale(.52); } .lab-close { top: 14px; right: 14px; } .lab-landing { border-radius: 22px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
-            <path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M7 8h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/>
-          </svg>
-        </div>
-        <span>Bitbot</span>
-      </div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M7 8h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/></svg></div><span>Bitbot</span></div>
       <div class="status" id="aiStatus" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">AI tutor not loaded</span></div>
     </header>
-
     <main>
       <section>
         <div class="eyebrow">Secondary 3 &amp; 4</div>
         <h1>Science,<br><span>made simpler.</span></h1>
         <p class="subtitle">Ask questions, check concepts, and practise Combined Science with your personal AI study companion.</p>
-
-        <div class="subjects">
-          <span class="subject">Biology</span>
-          <span class="subject">Chemistry</span>
-          <span class="subject">Physics</span>
-        </div>
-
-        <button class="load-ai-button" id="loadAiButton" type="button">
-          <span aria-hidden="true">✦</span> Load AI Tutor
-        </button>
-        <p class="hint" id="loadHint">The AI chatbot loads only when you press this button.</p>
+        <div class="subjects"><span class="subject">Biology</span><span class="subject">Chemistry</span><span class="subject">Physics</span></div>
+        <button class="load-ai-button" id="loadAiButton" type="button"><span aria-hidden="true">✦</span> Enter the Science Lab</button>
+        <p class="hint" id="loadHint">Take a 3D trip through the lab to meet your AI tutor.</p>
       </section>
-
       <section class="visual" aria-label="Bitbot AI tutor">
         <div class="orbit"></div>
-        <div class="card">
-          <div class="bot-face">
-            <div class="bot-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64" fill="none">
-                <rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/>
-                <path d="M32 15V8M32 8h.1" stroke="white" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/>
-                <path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/>
-                <path d="M9 29H5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h4M55 29h4a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4" stroke="white" stroke-width="3"/>
-              </svg>
-            </div>
-            <strong>Bitbot</strong>
-            <small>Your Science Tutor</small>
-          </div>
-        </div>
+        <div class="card"><div class="bot-face"><div class="bot-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/><path d="M32 15V8M32 8h.1" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/><path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M9 29H5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h4M55 29h4a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4" stroke="white" stroke-width="3"/></svg></div><strong>Bitbot</strong><small>Your Science Tutor</small></div></div>
       </section>
     </main>
-
     <footer>Study smart. Stay curious. Ask anything.</footer>
   </div>
+
+  <section class="lab-experience" id="labExperience" aria-label="Bitbot immersive science lab" aria-hidden="true">
+    <button class="lab-close" id="closeLab" type="button">Exit lab <span aria-hidden="true">×</span></button>
+    <div class="lab-scene" aria-hidden="true">
+      <div class="lab-bench"></div>
+      <div class="lab-equipment equipment-back"><div class="instrument"><span class="instrument-label">DISTILLED H₂O</span><div class="flask"></div></div><div class="instrument"><span class="instrument-label">SAMPLE A</span><div class="beaker"></div></div><div class="instrument"><span class="instrument-label">THERMAL</span><div class="thermometer"></div></div></div>
+      <div class="lab-equipment equipment-left"><div class="instrument"><span class="instrument-label">MICROSCOPE</span><div class="microscope"><i></i></div></div><div class="instrument"><span class="instrument-label">PRECISION BALANCE</span><div class="scale"></div></div><div class="instrument"><span class="instrument-label">VOLUMETRIC</span><div class="retort"><i></i></div></div></div>
+      <div class="lab-equipment equipment-right"><div class="instrument"><span class="instrument-label">REAGENTS</span><div class="test-tubes"><i></i><i></i><i></i></div></div><div class="instrument"><span class="instrument-label">MEASURING</span><div class="beaker"></div></div><div class="instrument"><span class="instrument-label">CONICAL FLASK</span><div class="flask"></div></div></div>
+      <div class="lab-equipment equipment-front"><div class="instrument"><span class="instrument-label">PHYSICS / CHEMISTRY / BIOLOGY</span><div class="scale"></div></div><div class="instrument"><div class="test-tubes"><i></i><i></i><i></i></div></div><div class="instrument"><div class="retort"><i></i></div></div></div>
+    </div>
+    <div class="lab-caption" id="labCaption">Entering the science lab<span>Measuring. Mixing. Discovering.</span></div>
+    <div class="lab-landing" id="labLanding" tabindex="-1">
+      <div class="landing-orb" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/><path d="M32 15V8M32 8h.1" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/><path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M9 29H5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h4M55 29h4a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4" stroke="white" stroke-width="3"/></svg></div>
+      <div class="lab-kicker">Your AI science companion</div>
+      <h2>Welcome to<br>Bitbot's lab.</h2>
+      <p>Your instruments are ready. Ask a question, explore a tricky concept, or get help with Biology, Chemistry, and Physics.</p>
+      <div class="lab-ready" id="labReady" role="status" aria-live="polite">Connecting to your AI tutor…</div>
+      <button class="lab-retry" id="retryAi" type="button">Try connecting again</button>
+    </div>
+    <p class="sr-only" id="labAnnouncement" aria-live="polite"></p>
+  </section>
 
   <script>
     const loadAiButton = document.getElementById("loadAiButton");
     const aiStatus = document.getElementById("aiStatus");
     const statusText = document.getElementById("statusText");
     const loadHint = document.getElementById("loadHint");
+    const labExperience = document.getElementById("labExperience");
+    const labReady = document.getElementById("labReady");
+    const labAnnouncement = document.getElementById("labAnnouncement");
+    const closeLab = document.getElementById("closeLab");
+    const retryAi = document.getElementById("retryAi");
+    let chatbotLoaded = false;
+    let chatbotLoading = false;
+    let landingTimer;
 
-    loadAiButton.addEventListener("click", () => {
-      loadAiButton.disabled = true;
-      loadAiButton.textContent = "Loading AI tutor…";
+    function openLab() {
+      labExperience.classList.remove("is-landed", "has-error");
+      labExperience.classList.add("is-active", "is-flying");
+      labExperience.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      labAnnouncement.textContent = "Entering the immersive science lab. Your AI tutor is loading.";
+      window.setTimeout(() => {
+        labExperience.classList.remove("is-flying");
+        labExperience.classList.add("is-landed");
+        document.getElementById("labLanding").focus({ preventScroll: true });
+      }, 4800);
+      loadChatbot();
+    }
+
+    function closeExperience() {
+      window.clearTimeout(landingTimer);
+      labExperience.classList.remove("is-active", "is-flying", "is-landed");
+      labExperience.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      loadAiButton.focus();
+    }
+
+    function loadChatbot() {
+      if (chatbotLoaded || chatbotLoading) return;
+      chatbotLoading = true;
+      labExperience.classList.remove("has-error");
+      labReady.textContent = "Connecting to your AI tutor…";
       statusText.textContent = "Loading AI tutor…";
       loadHint.textContent = "Connecting to the chatbot. This may take a moment.";
+      loadAiButton.disabled = true;
 
       const chatbot = document.createElement("div");
       chatbot.className = "elfsight-app-f995c07d-ea6b-4ca7-89dd-31215f6e3eb4";
       chatbot.setAttribute("data-elfsight-app-lazy", "");
       document.body.appendChild(chatbot);
 
-      const script = document.createElement("script");
+      let script = document.querySelector('script[data-bitbot-chatbot]');
+      if (script) {
+        script.addEventListener("load", onLoad, { once: true });
+        script.addEventListener("error", onError, { once: true });
+        return;
+      }
+      script = document.createElement("script");
+      script.dataset.bitbotChatbot = "true";
       script.src = "https://elfsightcdn.com/platform.js";
       script.async = true;
-      script.onload = () => {
+      script.addEventListener("load", onLoad, { once: true });
+      script.addEventListener("error", onError, { once: true });
+      document.body.appendChild(script);
+
+      function onLoad() {
+        chatbotLoaded = true;
+        chatbotLoading = false;
         loadAiButton.hidden = true;
-        loadHint.textContent = "Open the chat bubble in the corner to ask Bitbot a question.";
+        loadHint.textContent = "Open the Bitbot chat bubble to start asking questions.";
         statusText.textContent = "AI tutor loaded";
         aiStatus.classList.add("is-ready");
-      };
-      script.onerror = () => {
+        labReady.textContent = "AI tutor ready — open the chat bubble to start.";
+        labAnnouncement.textContent = "The science lab is ready, and your AI tutor has loaded. Open the chat bubble to begin.";
+      }
+      function onError() {
         chatbot.remove();
+        chatbotLoading = false;
         loadAiButton.disabled = false;
         loadAiButton.innerHTML = '<span aria-hidden="true">✦</span> Try Loading AI Tutor Again';
         statusText.textContent = "AI tutor could not load";
         loadHint.textContent = "Please check your connection and try again.";
-      };
-      document.body.appendChild(script);
+        labReady.textContent = "We couldn't connect. Check your connection and try again.";
+        labExperience.classList.add("has-error");
+        labAnnouncement.textContent = "The AI tutor could not load. Please check your connection and try again.";
+      }
+    }
+
+    loadAiButton.addEventListener("click", openLab);
+    retryAi.addEventListener("click", loadChatbot);
+    closeLab.addEventListener("click", closeExperience);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && labExperience.classList.contains("is-active")) closeExperience();
     });
   </script>
 </body>
