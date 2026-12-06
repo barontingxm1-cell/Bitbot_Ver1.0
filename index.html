@@ -3,199 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Meet Bitbot, your AI tutor for Secondary 3 and 4 Combined Science." />
   <title>Bitbot — Combined Science Tutor</title>
+  <meta name="description" content="Bitbot is your AI tutor for Secondary 3 and 4 Combined Science." />
   <style>
-    :root{--navy:#0b1f3a;--blue:#2563eb;--cyan:#38bdf8;--cream:#f7f8fc;--text:#16304f}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(circle at 12% 18%,rgba(56,189,248,.16),transparent 22rem),radial-gradient(circle at 88% 82%,rgba(37,99,235,.11),transparent 24rem),var(--cream)}
-    body.lab-open{overflow:hidden}
-    .page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-    header,main,footer{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-    header{height:88px;display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;box-shadow:0 10px 24px #2563eb38}
-    .status{display:flex;align-items:center;gap:8px;color:#64748b;font-size:.86rem;font-weight:700}
-    .status-dot{width:9px;height:9px;border-radius:50%;background:#94a3b8}
-    .status.is-ready .status-dot{background:#22c55e;box-shadow:0 0 0 4px #22c55e1f}
-    main{margin:auto;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:60px;padding:40px 0 76px}
-    .eyebrow{display:inline-flex;padding:8px 12px;border:1px solid #dbe5f2;border-radius:999px;background:#ffffffb8;color:#3b82f6;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    h1{max-width:680px;margin:22px 0 18px;color:var(--navy);font-size:clamp(3rem,7vw,5.8rem);line-height:.96;letter-spacing:-.065em}
-    h1 span{background:linear-gradient(135deg,#2563eb,#38bdf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-    .subtitle{max-width:590px;margin:0;color:#5b6b7e;font-size:clamp(1.05rem,2vw,1.28rem);line-height:1.65}
-    .subjects{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-    .subject{padding:10px 14px;border:1px solid #dde7f3;border-radius:10px;background:#ffffffb8;color:#52677e;font-size:.9rem;font-weight:700}
-    .load-ai-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;padding:15px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#1689d4);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 12px 26px #2563eb3d;transition:transform .18s ease,box-shadow .18s ease}
-    .load-ai-button:hover{transform:translateY(-2px);box-shadow:0 16px 30px #2563eb4d}
-    .load-ai-button:focus-visible,.lab-close:focus-visible,.lab-retry:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}
-    .hint{margin:12px 0 0;color:#718096;font-size:.88rem}
-    .visual{position:relative;min-height:470px;display:grid;place-items:center}
-    .orbit{position:absolute;width:430px;height:430px;border:1px solid #2563eb1c;border-radius:50%}
-    .orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;background:#fff;border:1px solid #dbe7f4;box-shadow:0 12px 35px #1f4e791a}
-    .orbit:before{width:66px;height:66px;top:28px;right:30px;background:radial-gradient(circle at 35% 30%,#dff5ff,#8dd7f8)}
-    .orbit:after{width:48px;height:48px;bottom:46px;left:12px;background:radial-gradient(circle at 35% 30%,#fff,#cbdcf5)}
-    .card{position:relative;z-index:1;width:310px;height:310px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#102e57,#1b65a9 58%,#58b8e7);color:white;box-shadow:0 35px 80px #15497647,inset 0 1px #ffffff40}
-    .bot-face{text-align:center}.bot-icon{width:112px;height:112px;margin:0 auto 15px;display:grid;place-items:center;border-radius:32px;background:#ffffff21;border:1px solid #ffffff38;backdrop-filter:blur(8px)}.bot-icon svg{width:66px;height:66px}
-    .bot-face strong{display:block;font-size:1.8rem;letter-spacing:-.03em}.bot-face small{opacity:.78;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    footer{padding:18px 0 24px;border-top:1px solid #94a3b82e;color:#91a0b2;font-size:.78rem;text-align:center}
+    :root {
+      --navy: #0b1f3a;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --cream: #f7f8fc;
+      --text: #16304f;
+    }
 
-    /* Immersive lab: the Bitbot character travels from left to right through the room. */
-    .lab{position:fixed;inset:0;z-index:10000;overflow:hidden;color:#f4fbff;background:#071321;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s ease;isolation:isolate}
-    .lab.is-active{opacity:1;visibility:visible}
-    .room{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#172e40 0%,#263d49 48%,#101b25 49%,#08131d 100%);perspective:900px}
-    .room:before{content:"";position:absolute;inset:0 0 42%;background:repeating-linear-gradient(90deg,transparent 0 15.8%,#b5e3f112 16%,transparent 16.25%),linear-gradient(180deg,#142c40,#314a55 82%,#182b36);box-shadow:inset 0 -12px 24px #060e16aa}
-    .room:after{content:"";position:absolute;left:0;right:0;bottom:-1%;height:53%;background:repeating-linear-gradient(90deg,transparent 0 24.7%,#96bdcc12 25%,transparent 25.3%),linear-gradient(180deg,#293b43,#101a22 76%);transform:perspective(500px) rotateX(5deg);transform-origin:top;z-index:0}
-    .ceiling-light{position:absolute;z-index:1;top:5%;left:50%;width:32%;height:3px;transform:translateX(-50%);background:#d7f3ff;box-shadow:0 0 9px 3px #8bdcff88,0 0 70px 28px #58c8ff18}
-    .window{position:absolute;z-index:1;top:10%;height:25%;width:17%;border:8px solid #536a73;border-bottom-width:12px;background:linear-gradient(145deg,#23475d,#87c6d5 48%,#d4e4d7 49%,#3e6670);box-shadow:inset 0 0 0 2px #b8d5d9,0 12px 22px #0005}
-    .window:before,.window:after{content:"";position:absolute;background:#617982}.window:before{left:50%;top:0;bottom:0;width:5px}.window:after{top:48%;left:0;right:0;height:5px}.window.one{left:7%}.window.two{right:7%}
-    .cabinet{position:absolute;z-index:1;top:8%;width:15%;height:34%;border:5px solid #526770;border-radius:3px;background:linear-gradient(90deg,#263a43,#162630 20%,#344b54 22%,#263b45 24%,#172831 80%,#526770 82%,#293e47);box-shadow:0 18px 32px #0006}
-    .cabinet.left{left:0}.cabinet.right{right:0}.cabinet:before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;background:#70858a;box-shadow:0 2px 6px #0008}
-    .shelf{position:absolute;z-index:2;left:5%;right:5%;top:36%;height:9px;background:linear-gradient(#91a5a9,#34464d);box-shadow:0 6px 12px #0008}
-    .shelf:before{content:"";position:absolute;left:0;right:0;bottom:9px;height:63px;background:repeating-linear-gradient(90deg,transparent 0 8%,#29404a 8.5% 9%,transparent 9.5% 18%);opacity:.7}
-    .bench{position:absolute;z-index:3;left:-4%;right:-4%;bottom:16%;height:18%;background:linear-gradient(180deg,#9aa9a5 0,#475d63 9%,#243741 13%,#111e27 100%);border-top:5px solid #bac8c1;box-shadow:0 -16px 45px #7edbff14,0 30px 35px #0008;transform:perspective(600px) rotateX(-3deg)}
-    .bench:after{content:"";position:absolute;left:0;right:0;top:100%;height:150%;background:repeating-linear-gradient(90deg,#0d1b25 0 24%,#243641 24.5% 25%,#101b23 25.5% 49%);border-top:3px solid #344a52}
-    .equipment{position:absolute;z-index:4;bottom:33%;filter:drop-shadow(0 13px 10px #0008)}
-    .rack{left:17%;display:flex;gap:10px;align-items:end;padding:8px 10px 5px;border-bottom:5px solid #b5cbd0}
-    .tube{width:16px;height:76px;border:2px solid #c5e0e5;border-top:0;border-radius:0 0 9px 9px;background:linear-gradient(0deg,#40cbb27d 0 42%,transparent 43%);box-shadow:inset 3px 0 6px #fff3}.tube:nth-child(2){height:91px;background:linear-gradient(0deg,#ffb64dba 0 55%,transparent 56%)}.tube:nth-child(3){height:68px;background:linear-gradient(0deg,#a879ffb8 0 34%,transparent 35%)}
-    .bottle{right:18%;width:54px;height:94px;border:3px solid #c7e1e5;border-radius:5px 5px 16px 16px;background:linear-gradient(90deg,#ffffff42,#ffffff08 48%,#bce3ed42);box-shadow:inset 0 -28px #54bde855}
-    .bottle:before{content:"";position:absolute;top:-25px;left:14px;width:20px;height:25px;border:3px solid #c7e1e5;border-bottom:0;background:#ffffff16}
-    .microscope{left:43%;width:74px;height:94px}.microscope:before{content:"";position:absolute;top:0;left:26px;width:19px;height:47px;border:8px solid #bbc9c9;border-top-width:10px;border-radius:15px 15px 3px 3px;transform:rotate(-25deg);box-shadow:inset 0 0 0 2px #495b60}.microscope:after{content:"";position:absolute;left:19px;top:43px;width:44px;height:37px;border-left:8px solid #aebfc2;border-bottom:8px solid #aebfc2;border-radius:0 0 0 16px;box-shadow:0 8px 0 -3px #697d80}.microscope i{position:absolute;bottom:2px;left:9px;width:60px;height:9px;border-radius:8px;background:#b9c9c8}
-    .glow{position:absolute;z-index:3;left:0;right:0;bottom:33%;height:3px;background:#bfefff;box-shadow:0 0 18px 5px #69cfff77;opacity:.5}
-    .traveler{position:absolute;z-index:6;left:5%;top:53%;width:94px;height:116px;display:grid;place-items:center;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 18px #0008)}
-    .traveler .bot{position:relative;width:76px;height:68px;border:4px solid #e8faff;border-radius:22px;background:linear-gradient(145deg,#43caff,#1766ba 72%);box-shadow:inset 0 5px 12px #ffffff63,0 0 28px #55cfff89;animation:bob .65s ease-in-out infinite alternate}
-    .traveler .bot:before{content:"";position:absolute;left:18px;top:21px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:27px 0 #fff,0 0 10px #fff}
-    .traveler .bot:after{content:"";position:absolute;left:27px;top:-19px;width:14px;height:17px;border:3px solid #e8faff;border-bottom:0;border-radius:12px 12px 0 0}
-    .traveler .bot i{position:absolute;left:25px;bottom:13px;width:20px;height:7px;border-bottom:3px solid white;border-radius:50%}
-    .traveler:after{content:"";position:absolute;bottom:5px;width:48px;height:8px;border-radius:50%;background:#5ad8ff66;filter:blur(5px)}
-    .lab.is-flying .traveler{animation:cross-room 5.2s cubic-bezier(.18,.72,.28,1) forwards}
-    .lab.is-landed .traveler{left:83%;top:43%;transition:left .2s ease,top .2s ease;animation:none}
-    .caption{position:absolute;z-index:5;left:50%;bottom:6%;width:min(90%,650px);transform:translateX(-50%);text-align:center;color:#c8e8f4;font-size:.76rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px 12px #000}
-    .caption strong{display:block;margin-top:10px;color:#fff;font-size:clamp(1.5rem,4vw,2.5rem);letter-spacing:-.04em;text-transform:none}
-    .lab.is-landed .caption{opacity:0;transition:opacity .25s ease}
-    .landing{position:absolute;z-index:7;right:5%;top:50%;width:min(410px,calc(100% - 32px));padding:32px;border:1px solid #ace2fa44;border-radius:26px;background:linear-gradient(145deg,#0c2543ed,#071426ed);box-shadow:0 28px 90px #0009;backdrop-filter:blur(18px);opacity:0;transform:translate(24px,-45%) scale(.97);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-    .lab.is-landed .landing{opacity:1;transform:translate(0,-45%) scale(1);pointer-events:auto}
-    .landing-orb{width:66px;height:66px;display:grid;place-items:center;margin-bottom:20px;border:1px solid #a0e2ff70;border-radius:21px;background:radial-gradient(circle at 30% 20%,#8de5ff,#2173c7 58%,#10284d);box-shadow:0 0 40px #39bbff5c}
-    .landing-orb svg{width:43px;height:43px}.kicker{color:#75d7ff;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
-    .landing h2{margin:10px 0;color:#fff;font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.06em}.landing p{margin:0;color:#bdd2df;line-height:1.6}
-    .ready{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:10px 13px;border:1px solid #5debad4a;border-radius:999px;background:#24be791a;color:#9af4c7;font-size:.82rem;font-weight:700}
-    .ready:before{content:"";width:8px;height:8px;border-radius:50%;background:#61e6a5;box-shadow:0 0 14px #61e6a5}
-    .lab.has-error .ready{border-color:#ff919159;background:#d242421f;color:#ffc2c2}.lab.has-error .ready:before{background:#ff7777;box-shadow:0 0 14px #ff7777}
-    .lab-close{position:absolute;z-index:9;top:20px;right:22px;padding:10px 14px;border:1px solid #d0ebf949;border-radius:999px;background:#091828a6;color:#e8f7ff;font:inherit;font-weight:700;cursor:pointer;backdrop-filter:blur(10px)}
-    .lab-retry{display:none;margin:14px 0 0;padding:10px 13px;border:1px solid #ffffff55;border-radius:10px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}.lab.has-error .lab-retry{display:block}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @keyframes cross-room{0%{left:5%;top:54%;transform:translate(-50%,-50%) scale(.68);filter:brightness(.65)}22%{transform:translate(-50%,-50%) scale(.92)}52%{left:47%;top:49%;transform:translate(-50%,-50%) scale(1.12)}78%{left:70%;top:48%;transform:translate(-50%,-50%) scale(.98)}100%{left:83%;top:43%;transform:translate(-50%,-50%) scale(1);filter:brightness(1)}}
-    @keyframes bob{to{transform:translateY(-8px) rotate(2deg)}}
-    @media(max-width:820px){main{grid-template-columns:1fr;text-align:center;padding-top:20px}.eyebrow,.subjects{justify-content:center}.subtitle{margin-inline:auto}.visual{min-height:390px}.orbit{width:340px;height:340px}.card{width:250px;height:250px}}
-    @media(max-width:600px){header{height:72px}.status{display:none}h1{font-size:3.15rem}main{width:calc(100% - 28px)}.visual{min-height:330px}.orbit{width:285px;height:285px}.card{width:220px;height:220px}.bot-icon{width:88px;height:88px}.bot-icon svg{width:54px;height:54px}.landing{right:16px;top:auto;bottom:5%;width:calc(100% - 32px);padding:22px;transform:translateY(18px)}.lab.is-landed .landing{transform:translateY(0)}.lab.is-landed .traveler{left:83%;top:30%}.window{width:24%;height:20%;top:13%}.window.one{left:2%}.window.two{right:2%}.cabinet{width:20%}.rack{left:8%}.bottle{right:10%}.microscope{left:43%}.caption{bottom:4%}.lab-close{top:12px;right:12px}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, .16), transparent 22rem),
+        radial-gradient(circle at 88% 82%, rgba(37, 99, 235, .11), transparent 24rem),
+        var(--cream);
+    }
+
+    .page { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    header { width: min(1120px, calc(100% - 40px)); margin: 0 auto; height: 88px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(135deg, var(--cyan), var(--blue)); color: white; box-shadow: 0 10px 24px rgba(37, 99, 235, .22); }
+    .status { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: .86rem; font-weight: 700; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+    .status.is-ready .status-dot { background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .12); }
+    main { width: min(1120px, calc(100% - 40px)); margin: auto; display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 60px; padding: 40px 0 76px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dbe5f2; border-radius: 999px; background: rgba(255,255,255,.72); color: #3b82f6; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { max-width: 680px; margin: 22px 0 18px; color: var(--navy); font-size: clamp(3rem, 7vw, 5.8rem); line-height: .96; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); background: linear-gradient(135deg, #2563eb, #38bdf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 590px; margin: 0; color: #5b6b7e; font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.65; }
+    .subjects { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .subject { padding: 10px 14px; border: 1px solid #dde7f3; border-radius: 10px; background: rgba(255,255,255,.72); color: #52677e; font-size: .9rem; font-weight: 700; }
+    .load-ai-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 30px; padding: 15px 22px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #1689d4); color: #fff; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(37, 99, 235, .24); transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+    .load-ai-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(37, 99, 235, .3); }
+    .load-ai-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 4px; }
+    .load-ai-button:disabled { cursor: wait; opacity: .75; }
+    .hint { margin: 12px 0 0; color: #718096; font-size: .88rem; }
+    .visual { position: relative; min-height: 470px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 430px; height: 430px; border: 1px solid rgba(37, 99, 235, .11); border-radius: 50%; }
+    .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; background: white; border: 1px solid #dbe7f4; box-shadow: 0 12px 35px rgba(31, 78, 121, .10); }
+    .orbit::before { width: 66px; height: 66px; top: 28px; right: 30px; background: radial-gradient(circle at 35% 30%, #dff5ff, #8dd7f8); }
+    .orbit::after { width: 48px; height: 48px; bottom: 46px; left: 12px; background: radial-gradient(circle at 35% 30%, #fff, #cbdcf5); }
+    .card { position: relative; z-index: 2; width: 310px; height: 310px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, #102e57 0%, #1b65a9 58%, #58b8e7 100%); color: white; box-shadow: 0 35px 80px rgba(21, 73, 118, .28), inset 0 1px 0 rgba(255,255,255,.25); }
+    .bot-face { text-align: center; }
+    .bot-icon { width: 112px; height: 112px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 32px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); }
+    .bot-icon svg { width: 66px; height: 66px; }
+    .bot-face strong { display: block; font-size: 1.8rem; letter-spacing: -.03em; }
+    .bot-face small { opacity: .78; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 24px; border-top: 1px solid rgba(148, 163, 184, .18); color: #91a0b2; font-size: .78rem; text-align: center; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 820px) {
+      main { grid-template-columns: 1fr; text-align: center; padding-top: 20px; }
+      .eyebrow, .subjects { justify-content: center; }
+      .subtitle { margin-inline: auto; }
+      .visual { min-height: 390px; }
+      .orbit { width: 340px; height: 340px; }
+      .card { width: 250px; height: 250px; }
+    }
+
+    @media (max-width: 480px) {
+      header { height: 72px; }
+      .status { display: none; }
+      h1 { font-size: 3.15rem; }
+      main { width: min(100% - 28px, 1120px); }
+      .visual { min-height: 330px; }
+      .orbit { width: 285px; height: 285px; }
+      .card { width: 220px; height: 220px; }
+      .bot-icon { width: 88px; height: 88px; border-radius: 26px; }
+      .bot-icon svg { width: 54px; height: 54px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <div class="page">
     <header>
-      <div class="brand"><div class="brand-mark" aria-hidden="true">✦</div><span>Bitbot</span></div>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6.5V5a3 3 0 0 1 6 0v1.5M7 8h10a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <span>Bitbot</span>
+      </div>
       <div class="status" id="aiStatus" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">AI tutor not loaded</span></div>
     </header>
+
     <main>
       <section>
         <div class="eyebrow">Secondary 3 &amp; 4</div>
         <h1>Science,<br><span>made simpler.</span></h1>
         <p class="subtitle">Ask questions, check concepts, and practise Combined Science with your personal AI study companion.</p>
         <div class="subjects"><span class="subject">Biology</span><span class="subject">Chemistry</span><span class="subject">Physics</span></div>
-        <button class="load-ai-button" id="loadAiButton" type="button"><span aria-hidden="true">✦</span> Enter the Science Lab</button>
-        <p class="hint" id="loadHint">Take a trip through the lab to meet your AI tutor.</p>
+        <button class="load-ai-button" id="loadAiButton" type="button"><span aria-hidden="true">✦</span> Load AI Tutor</button>
+        <p class="hint" id="loadHint">The AI tutor may take a moment to load.</p>
       </section>
+
       <section class="visual" aria-label="Bitbot AI tutor">
         <div class="orbit"></div>
-        <div class="card"><div class="bot-face"><div class="bot-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/><path d="M32 15V8m0 0h.1" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/><path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div><strong>Bitbot</strong><small>Your Science Tutor</small></div></div>
+        <div class="card">
+          <div class="bot-face">
+            <div class="bot-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/>
+                <path d="M32 15V8M32 8h.1" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/>
+                <path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <path d="M9 29H5a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h4M55 29h4a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-4" stroke="white" stroke-width="3"/>
+              </svg>
+            </div>
+            <strong>Bitbot</strong><small>Your Science Tutor</small>
+          </div>
+        </div>
       </section>
     </main>
+
     <footer>Study smart. Stay curious. Ask anything.</footer>
   </div>
 
-  <section class="lab" id="labExperience" aria-label="Bitbot immersive science lab" aria-hidden="true">
-    <button class="lab-close" id="closeLab" type="button">Exit lab <span aria-hidden="true">×</span></button>
-    <div class="room" aria-hidden="true">
-      <div class="ceiling-light"></div><div class="window one"></div><div class="window two"></div><div class="cabinet left"></div><div class="cabinet right"></div><div class="shelf"></div>
-      <div class="glow"></div><div class="bench"></div>
-      <div class="equipment rack" aria-hidden="true"><i class="tube"></i><i class="tube"></i><i class="tube"></i><i class="tube"></i></div>
-      <div class="equipment microscope" aria-hidden="true"><i></i></div><div class="equipment bottle" aria-hidden="true"></div>
-      <div class="traveler" aria-hidden="true"><div class="bot"><i></i></div></div>
-    </div>
-    <div class="caption" id="labCaption">Welcome to the science lab<strong>Bitbot is on the move — explore, discover, learn.</strong></div>
-    <div class="landing" id="labLanding" tabindex="-1">
-      <div class="landing-orb" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><rect x="9" y="15" width="46" height="38" rx="13" stroke="white" stroke-width="3"/><path d="M32 15V8m0 0h.1" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="32" r="3.5" fill="white"/><circle cx="41" cy="32" r="3.5" fill="white"/><path d="M24 42c5 4 11 4 16 0" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
-      <div class="kicker">Your AI science companion</div>
-      <h2>Welcome to<br>Bitbot's lab.</h2>
-      <p>Your instruments are ready. Ask a question, explore a tricky concept, or get help with Biology, Chemistry, and Physics.</p>
-      <div class="ready" id="labReady" role="status" aria-live="polite">Connecting to your AI tutor…</div>
-      <button class="lab-retry" id="retryAi" type="button">Try connecting again</button>
-    </div>
-    <p class="sr-only" id="labAnnouncement" aria-live="polite"></p>
-  </section>
+  <p class="sr-only" id="announcement" aria-live="polite"></p>
 
   <script>
     const loadAiButton = document.getElementById("loadAiButton");
     const aiStatus = document.getElementById("aiStatus");
     const statusText = document.getElementById("statusText");
     const loadHint = document.getElementById("loadHint");
-    const lab = document.getElementById("labExperience");
-    const labReady = document.getElementById("labReady");
-    const labAnnouncement = document.getElementById("labAnnouncement");
-    const closeLab = document.getElementById("closeLab");
-    const retryAi = document.getElementById("retryAi");
+    const announcement = document.getElementById("announcement");
     let chatbotLoaded = false;
     let chatbotLoading = false;
-    let flightTimer;
-
-    function openLab() {
-      window.clearTimeout(flightTimer);
-      lab.classList.remove("is-landed", "has-error");
-      lab.classList.add("is-active", "is-flying");
-      lab.setAttribute("aria-hidden", "false");
-      document.body.classList.add("lab-open");
-      labAnnouncement.textContent = "Bitbot is travelling across the science lab. Your AI tutor is loading.";
-      const flightDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 30 : 5200;
-      flightTimer = window.setTimeout(() => {
-        lab.classList.remove("is-flying");
-        lab.classList.add("is-landed");
-        document.getElementById("labLanding").focus({preventScroll:true});
-      }, flightDuration);
-      loadChatbot();
-    }
-
-    function closeExperience() {
-      window.clearTimeout(flightTimer);
-      lab.classList.remove("is-active", "is-flying", "is-landed");
-      lab.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("lab-open");
-      loadAiButton.focus();
-    }
 
     function loadChatbot() {
       if (chatbotLoaded || chatbotLoading) return;
+
       chatbotLoading = true;
-      lab.classList.remove("has-error");
-      labReady.textContent = "Connecting to your AI tutor…";
       statusText.textContent = "Loading AI tutor…";
       loadHint.textContent = "Connecting to the chatbot. This may take a moment.";
+      announcement.textContent = "Loading your AI tutor.";
       loadAiButton.disabled = true;
+
       const chatbot = document.createElement("div");
       chatbot.className = "elfsight-app-f995c07d-ea6b-4ca7-89dd-31215f6e3eb4";
       chatbot.setAttribute("data-elfsight-app-lazy", "");
       document.body.appendChild(chatbot);
+
       let script = document.querySelector("script[data-bitbot-chatbot]");
       if (script) {
-        script.addEventListener("load", onLoad, {once:true});
-        script.addEventListener("error", onError, {once:true});
+        script.addEventListener("load", onLoad, { once: true });
+        script.addEventListener("error", onError, { once: true });
         return;
       }
+
       script = document.createElement("script");
       script.dataset.bitbotChatbot = "true";
       script.src = "https://elfsightcdn.com/platform.js";
       script.async = true;
-      script.addEventListener("load", onLoad, {once:true});
-      script.addEventListener("error", onError, {once:true});
+      script.addEventListener("load", onLoad, { once: true });
+      script.addEventListener("error", onError, { once: true });
       document.body.appendChild(script);
 
       function onLoad() {
@@ -205,9 +181,9 @@
         loadHint.textContent = "Open the Bitbot chat bubble to start asking questions.";
         statusText.textContent = "AI tutor loaded";
         aiStatus.classList.add("is-ready");
-        labReady.textContent = "AI tutor ready — open the chat bubble to start.";
-        labAnnouncement.textContent = "Bitbot reached the end of the science lab. Your AI tutor is ready.";
+        announcement.textContent = "Your AI tutor has loaded. Open the chat bubble to begin.";
       }
+
       function onError() {
         chatbot.remove();
         chatbotLoading = false;
@@ -215,18 +191,11 @@
         loadAiButton.innerHTML = '<span aria-hidden="true">✦</span> Try Loading AI Tutor Again';
         statusText.textContent = "AI tutor could not load";
         loadHint.textContent = "Please check your connection and try again.";
-        labReady.textContent = "We couldn't connect. Check your connection and try again.";
-        lab.classList.add("has-error");
-        labAnnouncement.textContent = "The AI tutor could not load. Please check your connection and try again.";
+        announcement.textContent = "The AI tutor could not load. Please check your connection and try again.";
       }
     }
 
-    loadAiButton.addEventListener("click", openLab);
-    retryAi.addEventListener("click", loadChatbot);
-    closeLab.addEventListener("click", closeExperience);
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && lab.classList.contains("is-active")) closeExperience();
-    });
+    loadAiButton.addEventListener("click", loadChatbot);
   </script>
 </body>
 </html>
