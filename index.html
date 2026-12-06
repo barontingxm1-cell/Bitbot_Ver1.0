@@ -159,7 +159,25 @@
     let musicTimer = null;
     let musicNodes = [];
     let musicNoteIndex = 0;
+    let hasAutoStarted = false;
+    const MUSIC_PREFERENCE_KEY = "bitbot-menu-music";
     const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+
+    function savedMusicPreference() {
+      const preference = localStorage.getItem(MUSIC_PREFERENCE_KEY);
+      return preference === null ? true : preference === "on";
+    }
+
+    function saveMusicPreference(enabled) {
+      localStorage.setItem(MUSIC_PREFERENCE_KEY, enabled ? "on" : "off");
+    }
+
+    function setMusicButton(enabled) {
+      musicToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
+      musicToggle.setAttribute("aria-label", enabled ? "Turn off menu music" : "Turn on menu music");
+      musicLabel.textContent = enabled ? "Music on" : "Music off";
+      musicIcon.textContent = enabled ? "♫" : "♪";
+    }
 
     function playMusicNote() {
       if (!musicContext || musicContext.state !== "running") return;
@@ -185,7 +203,7 @@
       musicTimer = window.setTimeout(playMusicNote, 700);
     }
 
-    async function startMenuMusic() {
+    async function startMenuMusic(savePreference = true) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) {
         musicLabel.textContent = "Music unavailable";
@@ -193,23 +211,20 @@
         return;
       }
 
-      musicContext = new AudioContextClass();
+      if (!musicContext) musicContext = new AudioContextClass();
       try {
         await musicContext.resume();
-        musicToggle.setAttribute("aria-pressed", "true");
-        musicToggle.setAttribute("aria-label", "Stop menu music");
-        musicLabel.textContent = "Music on";
-        musicIcon.textContent = "♫";
+        setMusicButton(true);
+        if (savePreference) saveMusicPreference(true);
         musicNoteIndex = 0;
         playMusicNote();
       } catch (error) {
-        musicLabel.textContent = "Tap to play music";
-        await musicContext.close();
-        musicContext = null;
+        musicToggle.setAttribute("aria-label", "Turn on menu music");
+        musicLabel.textContent = "Music off";
       }
     }
 
-    async function stopMenuMusic() {
+    async function stopMenuMusic(savePreference = true) {
       window.clearTimeout(musicTimer);
       musicTimer = null;
       musicNodes.forEach((node) => {
@@ -221,16 +236,30 @@
         musicContext = null;
         await contextToClose.close();
       }
-      musicToggle.setAttribute("aria-pressed", "false");
-      musicToggle.setAttribute("aria-label", "Play menu music");
-      musicLabel.textContent = "Play music";
-      musicIcon.textContent = "♪";
+      setMusicButton(false);
+      if (savePreference) saveMusicPreference(false);
     }
 
     musicToggle.addEventListener("click", () => {
       if (musicContext) stopMenuMusic();
       else startMenuMusic();
     });
+
+    function autoStartMenuMusic() {
+      if (hasAutoStarted) return;
+      hasAutoStarted = true;
+      if (savedMusicPreference()) startMenuMusic(false);
+    }
+
+    document.addEventListener("pointerdown", autoStartMenuMusic, { once: true });
+    document.addEventListener("keydown", autoStartMenuMusic, { once: true });
+
+    if (!savedMusicPreference()) {
+      setMusicButton(false);
+    } else {
+      setMusicButton(false);
+      musicLabel.textContent = "Music starts on interaction";
+    }
 
     function loadChatbot() {
       if (chatbotLoaded || chatbotLoading) return;
